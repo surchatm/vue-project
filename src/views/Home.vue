@@ -16,8 +16,8 @@
 
       const p = ref<HTMLParagraphElement | null>(null)
 
-      let name = "Loic"
-      let job = "CEO of CustomsBridge"
+      const name = ref("Loic")
+      const job = ref("CEO of CustomsBridge")
 
       const handleClick = () => {
         if (!p.value) return
