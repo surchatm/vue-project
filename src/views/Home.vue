@@ -1,7 +1,7 @@
 <template>
   <main>
     <h1>Home</h1>
-    <p ref="p">My name is {{ name }} and I'm the {{ job }}</p>
+    <p ref="p">My name is {{ name }} and I'm {{ job }}</p>
     <button @click="handleClick">Click me</button>
   </main>
 </template>
@@ -17,7 +17,7 @@
       const p = ref<HTMLParagraphElement | null>(null)
 
       const name = ref("Loic")
-      const job = ref("CEO of CustomsBridge")
+      const job = ref("the CEO of CustomsBridge")
 
       const handleClick = () => {
         if (!p.value) return
@@ -26,8 +26,12 @@
 
         if (p.value.style.color === 'red') {
           p.value.style.color = 'black'
+          name.value = "Loic"
+          job.value = "the CEO of CustomsBridge"
         } else {
           p.value.style.color = 'red'
+          name.value = "Lolo the boss"
+          job.value = "the best bidouilleur!"
         }
       }
 
