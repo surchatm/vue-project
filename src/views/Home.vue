@@ -1,14 +1,34 @@
 <template>
   <main>
-    Home
+    <h1>Home</h1>
+    <p ref="p">My name is {{ name }} and I'm the {{ job }}</p>
+    <button @click="handleClick">Click me</button>
   </main>
 </template>
 
 <script lang="ts">
+  import { ref } from 'vue'
+
   export default {
     name: 'Home',
     setup() {
       console.log('Home component setup');
+
+      const p = ref(null)
+
+      let name = "Loic"
+      let job = "CEO of CustomsBridge"
+
+      const handleClick = () => {
+        console.log(p, p.value);
+        if (p.value.style.color === 'red') {
+          p.value.style.color = 'black'
+        } else {
+          p.value.style.color = 'red'
+        }
+      }
+
+      return { name, job, handleClick, p }
     },
     created() {
       console.log('Home component created');
