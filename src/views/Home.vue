@@ -14,13 +14,16 @@
     setup() {
       console.log('Home component setup');
 
-      const p = ref(null)
+      const p = ref<HTMLParagraphElement | null>(null)
 
       let name = "Loic"
       let job = "CEO of CustomsBridge"
 
       const handleClick = () => {
+        if (!p.value) return
+
         console.log(p, p.value);
+
         if (p.value.style.color === 'red') {
           p.value.style.color = 'black'
         } else {
