@@ -15,14 +15,21 @@
     <br/><br/>
     <p>Searching for: {{ search }}</p>
     <div v-for="name in matchingNames" :key="name">{{ name }}</div>
+
+    <br/><br/>
+    
+    <h2>Blog Posts</h2>
+    <PostsList :posts="posts" />
   </main>
 </template>
 
 <script lang="ts">
+  import PostList from '@/Components/PostList.vue';
   import { computed, ref, watch, watchEffect } from 'vue'
 
   export default {
     name: 'Home',
+    components: { PostsList: PostList },
     setup() {
       console.log('Home component setup');
 
@@ -62,7 +69,13 @@
         return names.value.filter(name => name.toLowerCase().includes(search.value.toLowerCase()))
       })
 
-      return { name, job, handleClick, p, names, search, matchingNames }
+      const posts = ref([
+        { id: 1, title: 'Vue 3 Composition API', body: 'Learn about the new Composition API in Vue 3.' },
+        { id: 2, title: 'Reactivity in Vue 3', body: 'Explore the reactivity system in Vue 3.' },
+        { id: 3, title: 'Vue 3 vs Vue 2', body: 'Compare the differences between Vue 3 and Vue 2.' }
+      ])
+
+      return { name, job, handleClick, p, names, search, matchingNames, posts }
     }
   }
 </script>
