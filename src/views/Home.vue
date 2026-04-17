@@ -24,7 +24,7 @@
 </template>
 
 <script lang="ts">
-  import PostList from '@/Components/PostList.vue';
+  import PostList from '../components/PostList.vue';
   import { computed, ref, watch, watchEffect } from 'vue'
 
   export default {
