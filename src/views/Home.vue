@@ -1,6 +1,7 @@
 <template>
   <main>
-    <h1>Home</h1>
+    <h1>Vue 3 ⭐ Composition API</h1>
+    <br />
     <p ref="p">My name is {{ name }} and I'm {{ job }}</p>
     <br/>
     <p><input type="text" size="30" v-model="name" placeholder="Type your name..."></p>
@@ -18,7 +19,7 @@
 </template>
 
 <script lang="ts">
-  import { computed, ref } from 'vue'
+  import { computed, ref, watch, watchEffect } from 'vue'
 
   export default {
     name: 'Home',
@@ -47,19 +48,21 @@
       }
 
       const search = ref('')
-      const names = ref(['Alice', 'Bob', 'Charlie', 'David', 'Eve ', 'Frank', 'Grace', 'Heidi', 'Ivan', 'Judy', 'Loic', 'Marc'])
+      const names = ref(['Alice', 'Bob', 'Charlie', 'David', 'Eve', 'Frank', 'Grace', 'Heidi', 'Ivan', 'Judy', 'Loic', 'Marc'])
+
+      watch(search, (newValue) => {
+        console.log('Search term changed:', newValue)
+      })
+
+      watchEffect(() => {
+        console.log('Search term is now:', search.value)
+      })
 
       const matchingNames = computed(() => {
         return names.value.filter(name => name.toLowerCase().includes(search.value.toLowerCase()))
       })
 
       return { name, job, handleClick, p, names, search, matchingNames }
-    },
-    created() {
-      console.log('Home component created');
-    },
-    mounted() { 
-      console.log('Home component mounted');
-    },
+    }
   }
 </script>
